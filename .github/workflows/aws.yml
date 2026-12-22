@@ -4,17 +4,21 @@ name: aws
 # - lint: shell profiles and Python scripts in emulator/.
 # - compatibility: runs emulator/check-compatibility.py against AWS Emulator and Moto, so a change in either
 #   emulator shows up within a week, and known gaps that start passing are reported.
-# The lesson-examples job is added with the first lesson that has runnable examples.
+# - lesson-examples: runs every script in the topics' examples/ folders against AWS Emulator.
 
 on:
   push:
     branches: [main]
     paths:
       - "emulator/**"
+      - "[0-9][0-9]-*/**/examples/**"
+      - ".github/scripts/**"
       - ".github/workflows/aws.yml"
   pull_request:
     paths:
       - "emulator/**"
+      - "[0-9][0-9]-*/**/examples/**"
+      - ".github/scripts/**"
       - ".github/workflows/aws.yml"
   schedule:
     - cron: "0 7 * * 1" # Weekly: Mondays 07:00 UTC, catches emulator releases
@@ -27,20 +31,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Fingerprint of the AWS publishing key that signs AWS Emulator packages (AWS Emulator user guide, Linux install).
-  AWS_EMULATOR_GPG_FINGERPRINT: 98BCF336A3BE53B734E967C52E5BF49BD940F624
-
 jobs:
   lint:
     name: Lint emulator profiles and scripts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: ShellCheck profiles
-        run: shellcheck --shell=bash emulator/*.sh
+      - name: ShellCheck profiles and scripts
+        run: shellcheck --shell=bash emulator/*.sh .github/scripts/*.sh [0-9][0-9]-*/*/examples/*.sh
       - name: Compile Python scripts
-        run: python3 -m py_compile emulator/*.py
+        run: python3 -m py_compile emulator/*.py [0-9][0-9]-*/*/examples/*.py
 
   compatibility:
     name: Compatibility (${{ matrix.profile }})
@@ -58,24 +58,7 @@ jobs:
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: Install and start AWS Emulator
         if: matrix.profile == 'aws-emulator'
-        working-directory: ${{ runner.temp }}
-        run: |
-          base=https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest
-          curl -fsSLO "$base/aws-emulator_amd64.deb"
-          curl -fsSLO "$base/aws-emulator_amd64.deb.sig"
-          curl -fsSLo aws-publishing.asc https://downloads.aws.com/keys/gpg/current.asc
-          gpg --batch --import aws-publishing.asc
-          gpg --batch --with-colons --fingerprint ssm-publishing@amazon.com | grep -q "fpr:::::::::${AWS_EMULATOR_GPG_FINGERPRINT}:"
-          gpg --batch --verify aws-emulator_amd64.deb.sig aws-emulator_amd64.deb
-          sudo apt-get install -y ./aws-emulator_amd64.deb
-          aws-emulator -v
-          aws-emulator --help || true
-          EMULATOR_TELEMETRY=off nohup aws-emulator > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          for _ in $(seq 1 30); do
-            test -f ~/.aws/emulator/9297/emulator_credentials && break
-            sleep 1
-          done
-          cat "$RUNNER_TEMP/emulator.log"
+        run: .github/scripts/install-aws-emulator.sh
       - name: Start Moto server
         if: matrix.profile == 'moto'
         run: |
@@ -97,6 +80,28 @@ jobs:
             args+=(--lambda-endpoint http://host.docker.internal:5000)
           fi
           python3 emulator/check-compatibility.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Show emulator log
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/emulator.log"
+
+  lesson-examples:
+    name: Lesson examples (AWS Emulator)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r emulator/requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Install and start AWS Emulator
+        run: .github/scripts/install-aws-emulator.sh
+      - name: Run every example
+        run: |
+          # shellcheck disable=SC1091
+          source emulator/aws-emulator.sh
+          aws --version
+          .github/scripts/run-lesson-examples.sh
       - name: Show emulator log
         if: failure()
         run: tail -n 200 "$RUNNER_TEMP/emulator.log"

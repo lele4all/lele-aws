@@ -35,12 +35,12 @@ and skips the levels that do not apply ([ADR-0001](docs/adr/0001-topics-levels-a
 | [`05-serverless-and-messaging`](05-serverless-and-messaging/README.md) | Lambda, SQS, SNS, EventBridge, API Gateway, and the guided project |
 | `06-containers-on-aws` | ECR, ECS on Fargate, and an EKS overview (advanced levels and later) |
 
-The lessons are being written. Each topic README already lists the lessons planned for levels `00` to `02`.
+Topics are written in order. Each topic README lists its lessons, or the lessons planned for levels `00` to `02`.
 Progress is shown by level, not by maturity labels:
 
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
-| `01-cloud-foundations` | | | | | | |
+| `01-cloud-foundations` | ✅ | ✅ | ✅ | | | |
 | `02-identity-and-access` | | | | | | |
 | `03-storage-and-databases` | | | | | | |
 | `04-networking` | | | | | | |
