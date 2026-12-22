@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadProductImages",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::lele-shop-assets/products/*"
+    },
+    {
+      "Sid": "ListProductImages",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::lele-shop-assets",
+      "Condition": {
+        "StringLike": { "s3:prefix": "products/*" }
+      }
+    }
+  ]
+}

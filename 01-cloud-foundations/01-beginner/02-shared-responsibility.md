@@ -53,9 +53,9 @@ None of these are bugs in AWS. Each one is a configuration that AWS allowed beca
 
 ## What the emulator does and does not show
 
-AWS Emulator returns the same validation errors as AWS, but it does **not** evaluate every permission as AWS does, and it
-has no internet-facing endpoints. A bucket you "make public" on the emulator is still only on your laptop. Lessons that
-depend on real permission checks say so.
+AWS Emulator returns the same validation errors as AWS and checks permissions on each call, although not in every case as
+strictly as AWS does. It has no internet-facing endpoints: a bucket you "make public" on the emulator is still only on your
+computer. Lessons say where real AWS behaves differently.
 
 ## Exercise
 
