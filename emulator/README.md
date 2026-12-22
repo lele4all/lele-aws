@@ -70,6 +70,8 @@ aws sts get-caller-identity
   resource-based policies on each call. One known difference: a role whose trust policy names the account root can be
   assumed by any user of the account, while real AWS also requires an identity-based policy that allows it. Moto checks no
   permissions by default. Lessons write every policy as real AWS needs it and say what you would see on AWS.
+- **Suspended S3 versioning.** On AWS, a write to a bucket with suspended versioning replaces the existing `null` version.
+  AWS Emulator 1.0.1358 keeps both.
 - **One account and one region.** Cross-account and cross-region lessons are taught at level `03` on real AWS.
 - **No web console.** Lessons use the CLI and the SDK. Console steps appear only in optional real-AWS sections.
 
