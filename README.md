@@ -1,7 +1,7 @@
 # lele-aws
 
 <p align="center">
-  <img src="docs/assets/lele-aws-logo.png" alt="lele-aws logo: an open book drawn as a network of nodes above a cloud with a cube, with the text lele-aws, Let's Learn AWS!" width="280">
+  <img src="docs/assets/lele-aws-logo.png" alt="LeLe logo: an open book drawn as a network of nodes above a cloud with a cube, with the text lele, Let's Learn!" width="280">
 </p>
 
 **lele-aws = Let's Learn AWS.**
