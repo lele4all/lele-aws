@@ -88,3 +88,9 @@ AI coding agents should read [AGENTS.md](AGENTS.md).
 
 - Code: [MIT License](LICENSE)
 - Educational content and documentation: [Creative Commons Attribution 4.0 International](LICENSE-DOCS)
+
+## Trademarks
+
+lele-aws is an independent, open-source learning project. It is not affiliated with, sponsored by, or endorsed by Amazon
+Web Services. AWS and related names are trademarks of Amazon.com, Inc. or its affiliates, and are used here only to
+describe the services the lessons teach.
