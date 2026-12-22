@@ -81,6 +81,7 @@ including [ADR-0013 on local AWS emulation](https://github.com/lele4all/lele-pla
 ## Contributing
 
 Questions and ideas are welcome in [Discussions](https://github.com/lele4all/lele-playground/discussions), and problems in issues.
+Pull requests are welcome too: fix a typo or a broken command directly, and open an issue first for a new lesson or exercise.
 See the [contribution guide](https://github.com/lele4all/.github/blob/main/CONTRIBUTING.md).
 AI coding agents should read [AGENTS.md](AGENTS.md).
 
