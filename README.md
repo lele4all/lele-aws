@@ -47,7 +47,7 @@ Progress is shown by level, not by maturity labels:
 | `01-cloud-foundations` | ✅ | ✅ | ✅ | | | |
 | `02-identity-and-access` | ✅ | ✅ | ✅ | | | |
 | `03-storage-and-databases` | ✅ | ✅ | ✅ | | | |
-| `04-networking` | | | | | | |
+| `04-networking` | ✅ | ✅ | ✅ | | | |
 | `05-serverless-and-messaging` | | | | | | |
 | `06-containers-on-aws` | | | | | | |
 

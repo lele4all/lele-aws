@@ -72,6 +72,9 @@ aws sts get-caller-identity
   permissions by default. Lessons write every policy as real AWS needs it and say what you would see on AWS.
 - **Suspended S3 versioning.** On AWS, a write to a bucket with suspended versioning replaces the existing `null` version.
   AWS Emulator 1.0.1358 keeps both.
+- **Networks move no packets.** VPCs, routes, and security groups are stored and validated, and no traffic flows through them.
+  Topic 04 uses a small script to evaluate the rules instead. AWS Emulator 1.0.1358 also allows a request that a bucket
+  policy denies with the `aws:SourceVpce` condition.
 - **One account and one region.** Cross-account and cross-region lessons are taught at level `03` on real AWS.
 - **No web console.** Lessons use the CLI and the SDK. Console steps appear only in optional real-AWS sections.
 
