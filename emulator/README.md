@@ -75,6 +75,9 @@ aws sts get-caller-identity
 - **Networks move no packets.** VPCs, routes, and security groups are stored and validated, and no traffic flows through them.
   Topic 04 uses a small script to evaluate the rules instead. AWS Emulator 1.0.1358 also allows a request that a bucket
   policy denies with the `aws:SourceVpce` condition.
+- **Lambda functions cannot load compiled libraries.** On AWS Emulator 1.0.1358, importing Pillow fails, although the package
+  for Amazon Linux is correct. Lessons use the Python standard library and boto3 in functions. The emulator also accepts an
+  execution role that does not exist, which AWS refuses.
 - **One account and one region.** Cross-account and cross-region lessons are taught at level `03` on real AWS.
 - **No web console.** Lessons use the CLI and the SDK. Console steps appear only in optional real-AWS sections.
 

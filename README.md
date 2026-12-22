@@ -48,7 +48,7 @@ Progress is shown by level, not by maturity labels:
 | `02-identity-and-access` | ✅ | ✅ | ✅ | | | |
 | `03-storage-and-databases` | ✅ | ✅ | ✅ | | | |
 | `04-networking` | ✅ | ✅ | ✅ | | | |
-| `05-serverless-and-messaging` | | | | | | |
+| `05-serverless-and-messaging` | ✅ | ✅ | ✅ | | | |
 | `06-containers-on-aws` | | | | | | |
 
 Legend: ✅ available · 🚧 in progress · blank: not started.

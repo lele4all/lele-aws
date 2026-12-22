@@ -1,0 +1,3 @@
+{
+  "OnFailure": { "Destination": "arn:aws:sqs:us-east-1:000000000000:lele-shop-media-failures" }
+}
