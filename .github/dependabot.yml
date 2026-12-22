@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The AWS CLI and AWS Emulator are installed from their latest signed releases and reviewed quarterly (ADR-0005).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  # boto3 and Moto, pinned in emulator/requirements.txt.
+  - package-ecosystem: pip
+    directory: /emulator
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

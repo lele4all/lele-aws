@@ -1,0 +1,21 @@
+name: docs-quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Weekly link check: Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    # Shared checks, see ADR-0010 in https://github.com/lele4all/lele-playground/tree/main/docs/adr
+    uses: lele4all/.github/.github/workflows/reusable-docs-quality.yml@main
