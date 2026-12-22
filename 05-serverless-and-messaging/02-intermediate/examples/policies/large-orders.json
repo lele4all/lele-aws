@@ -1,0 +1,5 @@
+{
+  "source": ["lele.shop.orders"],
+  "detail-type": ["OrderPlaced"],
+  "detail": { "total_cents": [{ "numeric": [">=", 10000] }] }
+}

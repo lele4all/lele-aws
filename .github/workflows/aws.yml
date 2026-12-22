@@ -5,6 +5,7 @@ name: aws
 # - compatibility: runs emulator/check-compatibility.py against AWS Emulator and Moto, so a change in either
 #   emulator shows up within a week, and known gaps that start passing are reported.
 # - lesson-examples: runs every script in the topics' examples/ folders against AWS Emulator.
+# - guided-project: unit tests, deployment, end-to-end test, and cleanup of the media pipeline (ADR-0004).
 
 on:
   push:
@@ -12,12 +13,14 @@ on:
     paths:
       - "emulator/**"
       - "[0-9][0-9]-*/**/examples/**"
+      - "[0-9][0-9]-*/**/guided-project/**"
       - ".github/scripts/**"
       - ".github/workflows/aws.yml"
   pull_request:
     paths:
       - "emulator/**"
       - "[0-9][0-9]-*/**/examples/**"
+      - "[0-9][0-9]-*/**/guided-project/**"
       - ".github/scripts/**"
       - ".github/workflows/aws.yml"
   schedule:
@@ -38,9 +41,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: ShellCheck profiles and scripts
-        run: shellcheck --shell=bash emulator/*.sh .github/scripts/*.sh [0-9][0-9]-*/*/examples/*.sh
+        run: shellcheck --shell=bash emulator/*.sh .github/scripts/*.sh [0-9][0-9]-*/*/examples/{,tools/}*.sh [0-9][0-9]-*/*/guided-project/{,deploy/}*.sh
       - name: Compile Python scripts
-        run: python3 -m py_compile emulator/*.py [0-9][0-9]-*/*/examples/*.py
+        run: python3 -m py_compile emulator/*.py [0-9][0-9]-*/*/examples/{,tools/}*.py [0-9][0-9]-*/*/challenges/*/*.py [0-9][0-9]-*/*/guided-project/*.py
 
   compatibility:
     name: Compatibility (${{ matrix.profile }})
@@ -102,6 +105,35 @@ jobs:
           source emulator/aws-emulator.sh
           aws --version
           .github/scripts/run-lesson-examples.sh
+      - name: Show emulator log
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/emulator.log"
+
+  guided-project:
+    name: Guided project end to end (AWS Emulator)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-serverless-and-messaging/02-intermediate/guided-project
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r ../../../emulator/requirements.txt -r requirements-dev.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Unit tests
+        run: python3 -m pytest -q
+      - name: Install and start AWS Emulator
+        run: ../../../.github/scripts/install-aws-emulator.sh
+      - name: Deploy, test, and clean up
+        run: |
+          # shellcheck disable=SC1091
+          source ../../../emulator/aws-emulator.sh
+          RETRIES=0 bash deploy.sh
+          python3 end_to_end.py
+          bash cleanup.sh | tee cleanup.log
+          grep -q "nothing$" cleanup.log
       - name: Show emulator log
         if: failure()
         run: tail -n 200 "$RUNNER_TEMP/emulator.log"

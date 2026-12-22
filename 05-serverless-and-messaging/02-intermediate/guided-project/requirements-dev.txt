@@ -1,0 +1,2 @@
+# For the unit tests, in addition to emulator/requirements.txt.
+pytest==9.2.0

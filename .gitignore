@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
 # Lambda deployment packages are built by the lesson scripts, never committed.
 *.zip
 # Never commit credentials. Emulator credentials live under ~/.aws/emulator/, outside the repository.
