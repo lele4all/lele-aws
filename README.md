@@ -45,7 +45,7 @@ Progress is shown by level, not by maturity labels:
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
 | `01-cloud-foundations` | ✅ | ✅ | ✅ | | | |
-| `02-identity-and-access` | | | | | | |
+| `02-identity-and-access` | ✅ | ✅ | ✅ | | | |
 | `03-storage-and-databases` | | | | | | |
 | `04-networking` | | | | | | |
 | `05-serverless-and-messaging` | | | | | | |

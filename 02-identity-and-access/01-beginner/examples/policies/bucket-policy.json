@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AnaReadsInvoices",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::000000000000:user/ana" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::lele-shop-assets/invoices/*"
+    }
+  ]
+}
