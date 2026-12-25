@@ -51,7 +51,10 @@ Progress is shown by level, not by maturity labels:
 | `05-serverless-and-messaging` | ✅ | ✅ | ✅ | | | |
 | `06-containers-on-aws` | | | | | | |
 
-Legend: ✅ available · 🚧 in progress · blank: not started.
+Levels: `00` prerequisites · `01` beginner · `02` intermediate · `03` advanced · `04` expert · `05` real-world projects.
+See [what you achieve at each level](https://github.com/lele4all/lele-playground/blob/main/docs/conventions/repository-layout.md#levels-are-applied-per-topic).
+
+Status: ✅ available · 🚧 in progress · blank: not started.
 
 ## Learning environment
 
